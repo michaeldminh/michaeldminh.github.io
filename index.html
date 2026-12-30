@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael Dovidson Minh</title>
+  <style>
+    :root {
+      --bg: #f2f2f2;
+      --surface: #ffffff;
+      --border: #cccccc;
+      --text: #222222;
+      --muted: #555555;
+      --link: #0044cc;
+      --link-hover: #002266;
+      --input-bg: #ffffff;
+    }
+
+    body.dark {
+      --bg: #161616;
+      --surface: #222222;
+      --border: #444444;
+      --text: #e6e6e6;
+      --muted: #aaaaaa;
+      --link: #66aaff;
+      --link-hover: #99ccff;
+      --input-bg: #1a1a1a;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 12px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .site-subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 20px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg);
+      font-size: 13px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    section {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.project-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    ul.project-list li {
+      margin-bottom: 8px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    form {
+      margin-top: 10px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 3px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      max-width: 420px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      background-color: var(--input-bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+    }
+
+    button {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: var(--border);
+    }
+
+    .guestbook-entry {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      background-color: var(--bg);
+    }
+
+    .guestbook-header {
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .guestbook-header strong {
+      margin-right: 6px;
+    }
+
+    .guestbook-date {
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header id="home">
+      <h1 class="site-title">Michael Dovidson Minh</h1>
+      <p class="site-subtitle">Also known as @MichaelDMinh &mdash; Student Developer in Vietnam</p>
+    </header>
+
+    <!-- Simple Top Navigation -->
+    <nav aria-label="Main navigation">
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#guestbook">Guestbook</a>
+      </div>
+      <a href="#toggle-theme" id="themeToggle">Dark Mode</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Intro / Home -->
+      <section>
+        <p>
+          Welcome to my personal webpage. I'm a student developer who builds small tools,
+          game engine experiments, and classic-style web projects using C++, C#, Python, PHP,
+          and plain HTML/CSS/JS.
+        </p>
+        <p>
+          Links:
+          <a href="https://github.com/MichaelDMinh" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
+          <a href="https://youtube.com/@CtrlRod8" target="_blank" rel="noopener noreferrer">YouTube</a> &middot;
+          <a href="https://x.com/justDovidson" target="_blank" rel="noopener noreferrer">X</a> &middot;
+          Discord: <span>@ctrlrod8</span>
+        </p>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <h2>Projects</h2>
+        <ul class="project-list">
+          <li>
+            <strong>DigitalOS</strong> <span class="meta">(C++, Win32 GUI)</span><br />
+            A custom Windows desktop shell prototype with a taskbar, terminal, and embedded browser.
+          </li>
+          <li>
+            <strong>Demo v0.4</strong> <span class="meta">(Python, Language Design)</span><br />
+            An interpreted programming language inspired by Luau syntax, paired with a custom VS Code icon theme.
+          </li>
+          <li>
+            <strong>DirectJet Engine</strong> <span class="meta">(C++, DirectX 11)</span><br />
+            A personal 3D graphics and engine experiment inspired by classic Source Engine architecture.
+          </li>
+          <li>
+            <strong>BLOXXEZ</strong> <span class="meta">(PHP, MySQL, HTML/CSS/JS)</span><br />
+            A retro-style community web portal that recreates the look and feel of old ROBLOX.
+          </li>
+        </ul>
+      </section>
+
+      <section id="about">
+        <h2>About</h2>
+        <p>
+          I like learning how software works under the hood—especially rendering pipelines,
+          simple desktop tools, interpreters, and lightweight web apps. Most of my time is spent
+          tinkering in C++, C#, Python, and vanilla web technologies.
+        </p>
+      </section>
+
+      <section id="guestbook">
+        <h2>Guestbook</h2>
+        <p class="meta">Messages are saved locally in your browser using localStorage.</p>
+
+        <form id="guestbookForm">
+          <div class="field">
+            <label for="gbName">Name:</label>
+            <input type="text" id="gbName" required />
+          </div>
+          <div class="field">
+            <label for="gbMessage">Message:</label>
+            <textarea id="gbMessage" rows="3" required></textarea>
+          </div>
+          <button type="submit">Post Message</button>
+        </form>
+
+        <div id="guestbookEntries" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 Michael Dovidson Minh</span>
+      <span>Simple HTML, CSS &amp; JS</span>
+    </footer>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+
+    function setTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+      try {
+        localStorage.setItem("syr0n_basic_theme", isDark ? "dark" : "light");
+      } catch (e) {}
+    }
+
+    try {
+      const saved = localStorage.getItem("syr0n_basic_theme");
+      if (saved === "dark") setTheme(true);
+    } catch (e) {}
+
+    themeToggle.addEventListener("click", (e) => {
+      e.preventDefault();
+      setTheme(!document.body.classList.contains("dark"));
+    });
+    const GB_KEY = "syr0n_basic_guestbook_v1";
+    const defaultEntries = [
+      {
+      }
+    ];
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(GB_KEY);
+        return raw ? JSON.parse(raw) : defaultEntries;
+      } catch (e) {
+        return defaultEntries;
+      }
+    }
+
+    function renderEntries() {
+      const container = document.getElementById("guestbookEntries");
+      const entries = loadEntries();
+      container.innerHTML = "";
+
+      entries.forEach((entry) => {
+        const box = document.createElement("div");
+        box.className = "guestbook-entry";
+
+        const header = document.createElement("div");
+        header.className = "guestbook-header";
+
+        const nameEl = document.createElement("strong");
+        nameEl.textContent = entry.name;
+
+        const dateEl = document.createElement("span");
+        dateEl.className = "guestbook-date";
+        dateEl.textContent = "(" + entry.date + ")";
+
+        const msgEl = document.createElement("div");
+        msgEl.textContent = entry.message;
+
+        header.appendChild(nameEl);
+        header.appendChild(dateEl);
+        box.appendChild(header);
+        box.appendChild(msgEl);
+        container.appendChild(box);
+      });
+    }
+
+    document.getElementById("guestbookForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("gbName");
+      const msgInput = document.getElementById("gbMessage");
+      const name = nameInput.value.trim();
+      const message = msgInput.value.trim();
+      if (!name || !message) return;
+
+      const entries = loadEntries();
+      entries.unshift({
+        name,
+        message,
+        date: new Date().toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        })
+      });
+
+      try {
+        localStorage.setItem(GB_KEY, JSON.stringify(entries));
+      } catch (err) {}
+
+      nameInput.value = "";
+      msgInput.value = "";
+      renderEntries();
+    });
+
+    renderEntries();
+  </script>
+</body>
+</html>
